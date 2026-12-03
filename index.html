@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bajo la piel · El implante anticonceptivo hecho en Chile</title>
+<meta name="description" content="Pieza interactiva controlada con las manos (MediaPipe + Three.js) sobre el implante anticonceptivo subdérmico. Chile Re-Descubre.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="escena"></canvas>
+
+<!-- pantalla de inicio -->
+<section id="inicio">
+  <p class="kicker">Chile Re-Descubre · Hecho en Chile</p>
+  <h1>Bajo la piel</h1>
+  <p class="sub">El implante anticonceptivo subdérmico y el aporte chileno a su creación.</p>
+  <button id="btnCamara">✋ Comenzar con las manos</button>
+  <button id="btnTeclado" class="secundario">Comenzar con mouse / teclado</button>
+  <p class="nota">Se usa la cámara solo para detectar tu mano, en tu propio navegador. No se graba ni se envía ninguna imagen.</p>
+</section>
+
+<!-- HUD narrativo -->
+<section id="hud" hidden>
+  <div id="progreso"></div>
+  <p id="epoca" class="kicker"></p>
+  <h2 id="titulo"></h2>
+  <p id="texto"></p>
+  <div id="dato"></div>
+  <p id="pista"></p>
+</section>
+
+<!-- indicador de gesto -->
+<div id="gesto" hidden>
+  <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="fondo"/><circle cx="22" cy="22" r="19" id="anillo" class="carga"/></svg>
+  <span id="gestoIcono">✋</span>
+</div>
+
+<!-- vista de cámara con el esqueleto de la mano -->
+<div id="camara" hidden>
+  <video id="video" autoplay playsinline muted></video>
+  <canvas id="manos"></canvas>
+  <span id="camEstado">cargando…</span>
+</div>
+
+<p id="aviso">Pieza divulgativa · Para elegir un método anticonceptivo, consulta a un profesional de salud.</p>
+<p id="teclas" hidden>← → capítulos · Espacio = pellizco · arrastra para girar · H oculta la ayuda</p>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
